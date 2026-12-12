@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricko | FOREX TRADING — smart, patient signals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050507',
+              900: '#0A0A0E',
+              850: '#101116',
+            },
+            ricko: {
+              yellow: '#FFD60A',
+              gold: '#F5C518',
+              amber: '#EAB308',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050507;
+      --ricko-yellow: #FFD60A;
+      --ricko-gold: #F5C518;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Obsidian + Yellow Glassmorphism Ambient Background */
+    .glass-world {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 214, 10, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(245, 197, 24, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 65% 86%, rgba(255, 214, 10, 0.11) 0%, transparent 48%),
+        linear-gradient(170deg, #050507 0%, #09090D 55%, #050507 100%);
+    }
+
+    .glass-world::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 214, 10, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 214, 10, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      animation: driftOrb 24s ease-in-out infinite alternate;
+    }
+
+    .orb-a {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(255, 214, 10, 0.28), rgba(5, 5, 7, 0));
+    }
+
+    .orb-b {
+      width: 500px;
+      height: 500px;
+      bottom: -140px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.22), rgba(5, 5, 7, 0));
+      animation-delay: -9s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -24px, 0) scale(1.06); }
+    }
+
+    /* Dotted Gold Mesh Accent Matching Ricko Desktop Terminal Banner */
+    .dotted-gold-strip {
+      background-color: rgba(18, 16, 7, 0.9);
+      background-image: radial-gradient(rgba(255, 214, 10, 0.42) 1px, transparent 1px);
+      background-size: 4px 4px;
+    }
+
+    /* Frosted Glass Surfaces */
+    .glass-card {
+      background: rgba(14, 14, 18, 0.76);
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1px solid rgba(255, 214, 10, 0.22);
+      box-shadow:
+        0 24px 55px -14px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 0 rgba(255, 214, 10, 0.20);
+    }
+
+    .glass-card-sub {
+      background: rgba(9, 9, 12, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 214, 10, 0.15);
+    }
+
+    .specular-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 214, 10, 0.75),
+        rgba(255, 214, 10, 0.14) 40%,
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .specular-card:hover::before { opacity: 1; }
+    .specular-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.92), 0 0 30px rgba(255, 214, 10, 0.14);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FFE033 0%, #FFD60A 52%, #E5B800 100%);
+      color: #050507;
+      font-weight: 800;
+      border: 1px solid #FFF08A;
+      box-shadow: 0 8px 24px rgba(255, 214, 10, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-yellow:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(255, 214, 10, 0.42);
+    }
+
+    .btn-glass {
+      background: rgba(20, 21, 27, 0.80);
+      color: #F8FAFC;
+      font-weight: 700;
+      border: 1px solid rgba(255, 214, 10, 0.26);
+      backdrop-filter: blur(12px);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 214, 10, 0.14);
+      border-color: #FFD60A;
+      color: #FFD60A;
+    }
+
+    .ricko-input {
+      background: rgba(5, 5, 7, 0.88);
+      border: 1px solid rgba(255, 214, 10, 0.24);
+      color: #F8FAFC;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ricko-input:focus {
+      outline: none;
+      border-color: #FFD60A;
+      box-shadow: 0 0 0 3px rgba(255, 214, 10, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ricko-yellow selection:text-obsidian-950">
+
+  <!-- Ambient Glass Background -->
+  <div class="glass-world" aria-hidden="true">
+    <div class="glow-orb orb-a"></div>
+    <div class="glow-orb orb-b"></div>
+  </div>
+
+  <!-- 1. STARTUP SIGN-UP MODAL / OVERLAY (EMAIL, PHONE, APPLE ID, X/TWITTER, TELEGRAM) -->
+  <div id="startupSignupModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-2xl overflow-hidden border border-ricko-yellow/45 my-6">
+      <div class="dotted-gold-strip px-6 py-4 border-b border-ricko-yellow/30 flex items-center justify-between">
+        <div>
+          <span class="font-black text-ricko-yellow text-xl">Ricko</span>
+          <span class="font-mono text-xs text-white ml-2 uppercase">MEMBER ACCESS &amp; QUICK SIGN-UP</span>
+        </div>
+        <button type="button" onclick="continueAsGuest()" class="text-xs font-mono text-ricko-yellow hover:underline font-bold">
+          Continue to Site →
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-5">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl font-black text-white">Join Ricko | FOREX TRADING</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Create your member profile using your preferred sign-in method to access strategies, trading ebooks, and Machine ID activation. <span class="text-ricko-yellow font-semibold">License keys are issued only by the creator after Machine ID verification.</span>
+          </p>
+        </div>
+
+        <!-- Provider Selector Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[11px]">
+          <button type="button" data-provider="Email" onclick="selectAuthProvider('Email')" class="provider-btn btn-yellow py-2.5 px-2 rounded-xl text-center">
+            ✉ Email
+          </button>
+          <button type="button" data-provider="Phone" onclick="selectAuthProvider('Phone')" class="provider-btn btn-glass py-2.5 px-2 rounded-xl text-center">
+            📱 Phone
+          </button>
+          <button type="button" data-provider="Apple ID" onclick="selectAuthProvider('Apple ID')" class="provider-btn btn-glass py-2.5 px-2 rounded-xl text-center">
+             Apple ID
+          </button>
+          <button type="button" data-provider="X (Twitter)" onclick="selectAuthProvider('X (Twitter)')" class="provider-btn btn-glass py-2.5 px-2 rounded-xl text-center">
+            𝕏 Twitter
+          </button>
+          <button type="button" data-provider="Telegram" onclick="selectAuthProvider('Telegram')" class="provider-btn btn-glass py-2.5 px-2 rounded-xl text-center">
+            ✈ Telegram
+          </button>
+        </div>
+
+        <!-- Sign-Up Form -->
+        <form id="startupSignupForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-200 mb-1">Display Name *</label>
+              <input id="signupName" type="text" required placeholder="e.g. Samuel Mensah" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+            </div>
+            <div>
+              <label id="signupIdentifierLabel" class="block text-xs font-bold text-slate-200 mb-1">Email Address *</label>
+              <input id="signupIdentifier" type="text" required placeholder="trader@example.com" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Experience Level</label>
+            <select id="signupLevel" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs text-ricko-yellow">
+              <option value="Beginner (Learning Basics)">Beginner (Learning Basics)</option>
+              <option value="Intermediate (Price Action & Structure)">Intermediate (Price Action &amp; Structure)</option>
+              <option value="Experienced / Prop Trader">Experienced / Prop Trader</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" id="signupSubmitBtn" class="btn-yellow flex-1 py-3 rounded-xl text-xs uppercase tracking-wider">
+              Sign Up with Email
+            </button>
+            <button type="button" onclick="continueAsGuest()" class="btn-glass px-4 py-3 rounded-xl text-xs">
+              Skip for Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY FROSTED HEADER + DOTTED GOLD MESH BANNER + GOLD WAVE ACCENT -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian-950/88 border-b border-ricko-yellow/25 shadow-[0_14px_35px_rgba(0,0,0,0.85)]">
+    <div class="dotted-gold-strip border-b border-ricko-yellow/25 px-4 py-1.5 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-mono relative z-10">
+        <span class="text-ricko-yellow font-bold">⚡ Ricko | FOREX TRADING — smart, patient signals</span>
+        <span class="hidden sm:inline text-slate-300">
+          Release <b id="topBarVersion" class="text-white">v3.2.4</b> · Windows 10/11 (64-bit) · <span id="gmtClockTop" class="text-ricko-yellow">00:00:00 GMT</span>
+        </span>
+      </div>
+      <!-- Gold Wave Curve Accent -->
+      <svg class="absolute bottom-0 left-0 w-full h-2.5 pointer-events-none opacity-70" viewBox="0 0 1200 16" preserveAspectRatio="none">
+        <path d="M0,14 C280,2 560,16 860,4 C1020,-1 1120,12 1200,8" fill="none" stroke="#FFD60A" stroke-width="1.4" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="text-2xl font-black tracking-tight text-ricko-yellow">Ricko</span>
+        <span class="hidden lg:inline-block h-4 w-px bg-white/15"></span>
+        <span class="hidden lg:inline-block font-mono text-[11px] font-bold tracking-wider text-slate-200 uppercase">
+          SMART, PATIENT SIGNALS
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-bold text-slate-200">
+        <a href="#download" class="hover:text-ricko-yellow transition">Download</a>
+        <a href="#pricing" class="hover:text-ricko-yellow transition">Pricing</a>
+        <a href="#beginners" class="hover:text-ricko-yellow transition">Beginners</a>
+        <a href="#strategies" class="hover:text-ricko-yellow transition">Strategies</a>
+        <a href="#ebooks" class="hover:text-ricko-yellow transition">Ebooks</a>
+        <a href="#activate" class="hover:text-ricko-yellow transition">Machine ID</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Member Account Pill -->
+        <div id="memberPillLoggedOut">
+          <button type="button" onclick="openStartupModal()" class="btn-glass px-3 py-2 rounded-lg text-xs inline-flex items-center gap-1.5">
+            <span class="text-ricko-yellow">👤</span>
+            <span>Sign Up / Join</span>
+          </button>
+        </div>
+
+        <div id="memberPillLoggedIn" class="hidden items-center gap-1.5 glass-card-sub px-2.5 py-1.5 rounded-lg text-[11px] font-mono">
+          <span class="text-ricko-yellow font-bold" id="memberNameBadge">Trader</span>
+          <span class="text-slate-400 hidden sm:inline" id="memberProviderBadge">(Email)</span>
+          <button type="button" onclick="openStartupModal()" class="text-slate-300 hover:text-ricko-yellow underline ml-1">Switch</button>
+          <button type="button" onclick="signOutMember()" class="text-rose-400 hover:text-rose-300 ml-1" title="Sign Out">✕</button>
+        </div>
+
+        <button type="button" onclick="openCreatorModal()" class="btn-glass px-3 py-2 rounded-lg text-[11px] font-mono inline-flex items-center gap-1.5">
+          <span class="text-ricko-yellow">🔒</span>
+          <span id="headerCreatorLabel">Creator Vault</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 space-y-24">
+
+    <!-- 3. RICKO BRANDED GLASSMORPHISM HERO & DOWNLOAD CENTER -->
+    <section id="download" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ricko-yellow/15 border border-ricko-yellow/40 font-mono text-[11px] font-bold text-ricko-yellow">
+            <span class="w-2 h-2 rounded-full bg-ricko-yellow"></span>
+            <span>OFFICIAL RICKO MEMBERSHIP &amp; DESKTOP PORTAL</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.08]">
+            Smart, Patient Signals — Built for <span class="text-ricko-yellow">Structured Traders.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            Join the <b class="text-white">Ricko</b> community to download the Windows desktop release, study beginner-to-advanced trading strategies, read curated trading ebooks, and submit your <b class="text-ricko-yellow">Windows Machine ID</b> for creator-issued hardware activation.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="downloadOfficialRelease()" class="btn-yellow px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2">
+              <span>⬇ Download Ricko Desktop</span>
+            </button>
+            <a href="#activate" class="btn-glass px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2">
+              <span>🔑 Submit Machine ID</span>
+            </a>
+            <a id="publicPython311Btn" href="https://www.python.org/downloads/release/python-3118/" target="_blank" rel="noopener noreferrer" class="hidden btn-glass px-5 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 border-ricko-yellow/50 text-ricko-yellow">
+              <span>🐍 Python 3.11.8</span>
+            </a>
+          </div>
+
+          <!-- 60-Second Setup Guide Strip -->
+          <div class="glass-card-sub rounded-2xl p-4 sm:p-5 border border-ricko-yellow/25 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold text-ricko-yellow uppercase">⏱ 60-SECOND SETUP GUIDE</span>
+              <span class="font-mono text-[11px] text-slate-400">NO PUBLIC KEYGEN · CREATOR ACTIVATED</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
+              <div class="p-3 rounded-xl bg-obsidian-950/75 border border-white/10">
+                <b class="text-white block mb-0.5">1. Download &amp; Open</b>
+                Download the Ricko release package and launch it on your Windows 10/11 PC.
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-950/75 border border-white/10">
+                <b class="text-white block mb-0.5">2. Copy Machine ID</b>
+                Copy your unique Machine ID displayed on the Ricko activation prompt.
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-950/75 border border-white/10">
+                <b class="text-white block mb-0.5">3. Send to Creator</b>
+                Send your Machine ID via Telegram, WhatsApp, or Email to get your key.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Official Desktop Download Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card specular-card rounded-2xl overflow-hidden border border-ricko-yellow/35">
+            <div class="dotted-gold-strip px-5 py-4 border-b border-ricko-yellow/25 flex items-center justify-between">
+              <div>
+                <div class="text-2xl font-black text-ricko-yellow leading-none">Ricko</div>
+                <div class="text-[10px] font-mono font-bold tracking-[0.2em] text-white uppercase mt-1">
+                  DESKTOP RELEASE PACKAGE
+                </div>
+              </div>
+              <span id="heroVersionPill" class="px-2.5 py-1 rounded-md bg-ricko-yellow/20 border border-ricko-yellow/40 font-mono text-[11px] font-bold text-ricko-yellow">
+                v3.2.4 · Win64
+              </span>
+            </div>
+
+            <div class="p-6 space-y-4 bg-obsidian-950/75">
+              <div class="glass-card-sub rounded-xl p-4 space-y-2 font-mono text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">FILE NAME:</span>
+                  <span id="dlFileName" class="text-white font-bold truncate">Ricko_v3.2.4_Client_Win64.zip</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">FILE SIZE:</span>
+                  <span id="dlFileSize" class="text-ricko-yellow font-bold">48.6 MB</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">UPDATED:</span>
+                  <span id="dlUpdated" class="text-slate-200">Dec 12, 2026</span>
+                </div>
+                <div class="pt-1 border-t border-white/10">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] text-slate-400">SHA-256 CHECKSUM:</span>
+                    <button type="button" onclick="copySha256()" class="text-[10px] text-ricko-yellow hover:underline">Copy Hash</button>
+                  </div>
+                  <div id="dlSha256" class="text-[10px] text-slate-300 break-all bg-black/50 p-2 rounded border border-white/5">
+                    8f4e2a91c07d63b5e19a4f28d60c7b3e91a54f8c2d0e6b7194a3c85f12e09b4a
+                  </div>
+                </div>
+              </div>
+
+              <p id="dlNotes" class="text-xs text-slate-300 leading-relaxed">
+                Strict (A+ only) structural signal filtering, hardware-locked license verification, session killzone awareness, and disciplined risk guardrails.
+              </p>
+
+              <button type="button" onclick="downloadOfficialRelease()" class="btn-yellow w-full py-3.5 rounded-xl text-xs uppercase tracking-wider">
+                ⬇ Download Ricko Package Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. SUBSCRIPTION PRICING PLANS ($20 WEEKLY / $45 MONTHLY / $70 ANNUALLY) -->
+    <section id="pricing" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-ricko-yellow">SUBSCRIPTION TIERS</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Simple, Transparent Pricing</h2>
+          <p class="text-sm text-slate-300 mt-1 max-w-2xl">
+            Pick your plan, submit your Windows Machine ID and payment reference, and receive your creator-issued license key via Telegram, WhatsApp, or Email.
+          </p>
+        </div>
+        <div class="glass-card-sub px-4 py-2.5 rounded-xl font-mono text-xs text-slate-300 shrink-0">
+          No Self-Serve Keygen · <span class="text-ricko-yellow font-bold">Creator Verified</span>
+        </div>
+      </div>
+
+      <div id="pricingCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. HOW TO TRADE FOR BEGINNERS SECTION -->
+    <section id="beginners" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-ricko-yellow">BEGINNER ROADMAP</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">How to Trade for Beginners</h2>
+          <p class="text-sm text-slate-300 mt-1.5 max-w-2xl">
+            Master the core building blocks before risking real capital: sessions in GMT, candlesticks and price levels, micro-lot sizing, stop-loss placement, risk per trade, and emotional control.
+          </p>
+        </div>
+        <div class="glass-card-sub px-4 py-2.5 rounded-xl font-mono text-xs text-ricko-yellow shrink-0">
+          Rule #1: Capital Preservation First
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Market Structure & Sessions (GMT) -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">01 · SESSIONS</span>
+            <span class="text-slate-400">GMT TIMES</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Market Structure &amp; Sessions (GMT)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Markets trend in swings (Higher Highs/Lows in uptrends; Lower Highs/Lows in downtrends) and peak when major sessions open:
+          </p>
+          <ul class="space-y-1.5 text-xs font-mono text-slate-200 bg-obsidian-950/70 p-3 rounded-xl border border-white/10">
+            <li>• <b class="text-ricko-yellow">Asian (Tokyo):</b> ~00:00 – 09:00 GMT (range &amp; liquidity build)</li>
+            <li>• <b class="text-ricko-yellow">London:</b> ~08:00 – 17:00 GMT (major FX &amp; Gold expansion)</li>
+            <li>• <b class="text-ricko-yellow">New York:</b> ~13:00 – 22:00 GMT (high volume &amp; overlap 13:00–17:00)</li>
+          </ul>
+        </div>
+
+        <!-- 2. Candlesticks & Support / Resistance -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">02 · PRICE ACTION</span>
+            <span class="text-slate-400">LEVELS</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Candlesticks &amp; Support / Resistance</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Each candle shows Open, High, Low, and Close over its timeframe. Wicks show rejection pressure; strong bodies show momentum.
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            <b class="text-white">Support</b> is a demand floor where buyers step in; <b class="text-white">Resistance</b> is a supply ceiling where sellers react. Mark zones rather than thin single lines.
+          </p>
+        </div>
+
+        <!-- 3. Micro-Lot Position Sizing (0.01 Lot) -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">03 · POSITION SIZE</span>
+            <span class="text-ricko-yellow font-bold">0.01 MICRO LOT</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Micro-Lot Sizing (0.01 Lot)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            On a standard Forex lot (100,000 units), <b class="text-ricko-yellow">0.01 micro lot</b> equals 1,000 units (~$0.10/pip on most USD pairs, varying by instrument and quote currency).
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Beginners should start with <b class="text-white">0.01 lot</b> while learning execution, spread impact, and order management on demo or small accounts.
+          </p>
+        </div>
+
+        <!-- 4. Stop-Loss Discipline -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">04 · STOP-LOSS</span>
+            <span class="text-slate-400">INVALIDATION</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Stop-Loss Discipline</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Never enter a trade without a predefined <b class="text-white">Stop-Loss (SL)</b> placed beyond the structure level that proves your setup wrong (e.g., below a swing low for longs).
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Never widen a stop-loss into a losing move—accepting a planned small loss protects your account for A+ opportunities.
+          </p>
+        </div>
+
+        <!-- 5. Risk Per Trade -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">05 · RISK BUDGET</span>
+            <span class="text-emerald-400 font-bold">0.5% – 1.5% MAX</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Risk Per Trade</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Risk only a small fixed percentage of account equity per trade (commonly <b class="text-white">0.5% to 1%</b> for beginners, with a daily loss cap such as 3%).
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Calculate lot size from your dollar risk and stop distance in pips/points—not by guessing a random lot size.
+          </p>
+        </div>
+
+        <!-- 6. Avoiding Emotional Overtrading -->
+        <div class="glass-card specular-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black">06 · MINDSET</span>
+            <span class="text-slate-400">PATIENCE</span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">Avoiding Emotional Overtrading</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Revenge trading after a loss or chasing candles out of FOMO is the fastest way to blow an account. Waiting for clean setups is an edge.
+          </p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Set a daily trade cap, step away after consecutive losses or a daily limit hit, and journal every decision objectively.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEARCHABLE & FILTERABLE TRADING STRATEGIES LIBRARY -->
+    <section id="strategies" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-ricko-yellow">PLAYBOOK &amp; EXECUTION LOGIC</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Trading Strategies Library</h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Structured setups with clear entry triggers, stop-loss placement, target logic, and risk discipline.
+          </p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <input id="strategySearch" type="search" oninput="renderStrategies()" placeholder="Search strategies (e.g. sweep, block, flag, 1:3)..." class="ricko-input rounded-xl px-4 py-2.5 text-xs sm:w-64" />
+          <div id="strategyCategoryButtons" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <button type="button" data-cat="All" onclick="setStrategyCategory('All')" class="strat-cat-btn btn-yellow px-3 py-2 rounded-xl">All</button>
+            <button type="button" data-cat="Reversal" onclick="setStrategyCategory('Reversal')" class="strat-cat-btn btn-glass px-3 py-2 rounded-xl">Reversal</button>
+            <button type="button" data-cat="Continuation" onclick="setStrategyCategory('Continuation')" class="strat-cat-btn btn-glass px-3 py-2 rounded-xl">Continuation</button>
+            <button type="button" data-cat="Breakout" onclick="setStrategyCategory('Breakout')" class="strat-cat-btn btn-glass px-3 py-2 rounded-xl">Breakout</button>
+            <button type="button" data-cat="Risk & R:R" onclick="setStrategyCategory('Risk & R:R')" class="strat-cat-btn btn-glass px-3 py-2 rounded-xl">Risk &amp; R:R</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="strategiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 6. TRADING EBOOKS HUB (BROWSE, READ/DOWNLOAD & ADD EBOOKS) -->
+    <section id="ebooks" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-ricko-yellow">MEMBER READING ROOM</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Trading Ebooks Hub</h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Study downloadable guides and playbooks, or publish new trading ebooks directly into the library.
+          </p>
+        </div>
+        <button type="button" onclick="openAddEbookModal()" class="btn-yellow px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-2 shrink-0">
+          <span>＋ Add Trading Ebook</span>
+        </button>
+      </div>
+
+      <div id="ebooksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 7. MACHINE ID ACTIVATION REQUEST PORTAL -->
+    <section id="activate" class="space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-ricko-yellow/35 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-ricko-yellow">HARDWARE-LOCKED ACTIVATION</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Submit Machine ID to Creator</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              License keys are <b class="text-white">never generated on this website</b>. Enter your details and exact Windows Machine ID below, then dispatch your formatted request via Telegram, WhatsApp, or Email.
+            </p>
+          </div>
+
+          <div class="glass-card-sub rounded-xl p-4 space-y-2.5 font-mono text-xs">
+            <div class="text-ricko-yellow font-bold uppercase">CREATOR RECEIVING CHANNELS</div>
+            <div class="flex items-center justify-between py-1 border-b border-white/10">
+              <span class="text-slate-400">TELEGRAM:</span>
+              <span id="portalTgDisplay" class="text-white font-bold">@RickoForexAdmin</span>
+            </div>
+            <div class="flex items-center justify-between py-1 border-b border-white/10">
+              <span class="text-slate-400">WHATSAPP:</span>
+              <span id="portalWaDisplay" class="text-white font-bold">+233500000000</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="text-slate-400">EMAIL:</span>
+              <span id="portalEmailDisplay" class="text-white font-bold">activate@rickoforex.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <form id="machineIdForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-200 mb-1.5">Your Name *</label>
+                <input id="actName" type="text" required placeholder="Full name or trading alias" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-200 mb-1.5">Contact Handle (@username / email / phone) *</label>
+                <input id="actContact" type="text" required placeholder="e.g. @trader_handle or email" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-200 mb-1.5">Selected Subscription Tier *</label>
+                <select id="actTier" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs text-ricko-yellow font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-200 mb-1.5">Payment Reference / Receipt ID *</label>
+                <input id="actPaymentRef" type="text" required placeholder="e.g. TXN-774190 or hash" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-200 mb-1.5">Exact Windows Machine ID *</label>
+              <input id="actMachineId" type="text" required placeholder="Paste exact Machine ID from Ricko app" class="ricko-input w-full rounded-xl px-3.5 py-3 font-mono text-xs text-ricko-yellow uppercase tracking-wider" />
+            </div>
+
+            <button type="submit" class="btn-yellow w-full py-3.5 rounded-xl text-xs uppercase tracking-wider">
+              Format &amp; Log Machine ID Request
+            </button>
+          </form>
+
+          <div id="dispatchPanel" class="hidden glass-card-sub rounded-xl p-5 border border-ricko-yellow/45 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-emerald-400">✔ READY TO SEND TO CREATOR</span>
+              <button type="button" onclick="copyFormattedRequest()" class="btn-glass px-3 py-1.5 rounded-lg text-[11px] font-mono">
+                Copy Formatted Message
+              </button>
+            </div>
+            <pre id="dispatchMessagePreview" class="p-3 rounded-lg bg-obsidian-950 border border-white/10 font-mono text-[11px] text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <a id="dispatchTgLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-yellow py-2.5 px-3 rounded-xl text-xs text-center">
+                ✈ Send via Telegram
+              </a>
+              <a id="dispatchWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-glass py-2.5 px-3 rounded-xl text-xs text-center">
+                💬 Send via WhatsApp
+              </a>
+              <a id="dispatchEmailLink" href="#" class="btn-glass py-2.5 px-3 rounded-xl text-xs text-center">
+                ✉ Send via Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-ricko-yellow/20 bg-obsidian-950/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-lg font-black text-ricko-yellow">Ricko</span>
+        <span class="text-xs font-mono text-slate-400 ml-2">FOREX TRADING — smart, patient signals</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-400">
+        <a href="#download" class="hover:text-ricko-yellow">Download</a>
+        <a href="#beginners" class="hover:text-ricko-yellow">Beginners</a>
+        <a href="#strategies" class="hover:text-ricko-yellow">Strategies</a>
+        <a href="#ebooks" class="hover:text-ricko-yellow">Ebooks</a>
+        <button type="button" onclick="openCreatorModal()" class="text-ricko-yellow hover:underline font-mono">
+          🔒 Creator Vault
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADD EBOOK MODAL -->
+  <div id="addEbookModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-2xl overflow-hidden border border-ricko-yellow/45 my-6">
+      <div class="dotted-gold-strip px-6 py-4 border-b border-ricko-yellow/30 flex items-center justify-between">
+        <span class="font-mono text-xs font-bold text-ricko-yellow uppercase">＋ ADD NEW TRADING EBOOK</span>
+        <button type="button" onclick="closeAddEbookModal()" class="text-slate-300 hover:text-ricko-yellow text-2xl leading-none">&times;</button>
+      </div>
+      <form id="addEbookForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Ebook Title *</label>
+            <input id="ebTitle" type="text" required placeholder="e.g. Patient Execution & Risk Playbook" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Category *</label>
+            <input id="ebCategory" type="text" required placeholder="e.g. Price Action, Risk Management" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Author / Level *</label>
+            <input id="ebAuthor" type="text" required placeholder="e.g. Ricko Desk · Beginner to Pro" class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Pages *</label>
+            <input id="ebPages" type="number" min="1" required value="42" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Download / File URL (optional)</label>
+          <input id="ebUrl" type="url" placeholder="https://example.com/ricko-ebook.pdf" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Summary *</label>
+          <textarea id="ebSummary" rows="2" required placeholder="Key takeaways covered in this ebook..." class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Reader Notes / Chapter Highlights *</label>
+          <textarea id="ebNotes" rows="3" required placeholder="Written study notes or chapter outline opened inside the reader..." class="ricko-input w-full rounded-xl px-3.5 py-2.5 text-xs"></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-1">
+          <button type="button" onclick="closeAddEbookModal()" class="btn-glass px-4 py-2.5 rounded-xl text-xs">Cancel</button>
+          <button type="submit" class="btn-yellow px-5 py-2.5 rounded-xl text-xs">Publish Ebook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EBOOK READER MODAL -->
+  <div id="readEbookModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-2xl rounded-2xl overflow-hidden border border-ricko-yellow/45 my-6">
+      <div class="dotted-gold-strip px-6 py-4 border-b border-ricko-yellow/30 flex items-center justify-between">
+        <span id="readerModalTag" class="font-mono text-xs font-bold text-ricko-yellow uppercase">TRADING EBOOK READER</span>
+        <button type="button" onclick="closeReadEbookModal()" class="text-slate-300 hover:text-ricko-yellow text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="readerModalTitle" class="text-2xl font-black text-white"></h3>
+          <p id="readerModalMeta" class="font-mono text-xs text-ricko-yellow mt-1"></p>
+        </div>
+        <p id="readerModalSummary" class="text-sm text-slate-200 leading-relaxed"></p>
+        <div class="glass-card-sub rounded-xl p-4 border border-white/10">
+          <div class="font-mono text-[11px] font-bold text-ricko-yellow uppercase mb-2">STUDY NOTES &amp; CHAPTER GUIDE</div>
+          <pre id="readerModalNotes" class="font-sans text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <a id="readerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-yellow px-4 py-2.5 rounded-xl text-xs">
+            ⬇ Open External Ebook File
+          </a>
+          <button type="button" onclick="closeReadEbookModal()" class="btn-glass px-4 py-2.5 rounded-xl text-xs ml-auto">
+            Close Reader
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. LOCKED CREATOR VAULT MODAL (DEFAULT PASSCODE: RICKO-ADMIN-2026) -->
+  <div id="creatorModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-4xl rounded-2xl overflow-hidden border border-ricko-yellow/45 my-8">
+      <div class="dotted-gold-strip px-6 py-4 border-b border-ricko-yellow/30 flex items-center justify-between">
+        <div>
+          <span class="font-black text-ricko-yellow text-lg">Ricko</span>
+          <span class="font-mono text-xs text-white ml-2 uppercase">CREATOR VAULT</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="creatorLockBtn" type="button" onclick="lockCreatorVault()" class="hidden btn-glass px-3 py-1 rounded-lg text-[11px] font-mono">
+            Lock Vault
+          </button>
+          <button type="button" onclick="closeCreatorModal()" class="text-slate-300 hover:text-ricko-yellow text-2xl leading-none">&times;</button>
+        </div>
+      </div>
+
+      <!-- Vault Auth View -->
+      <div id="vaultAuthView" class="p-6 sm:p-8 max-w-md mx-auto space-y-4 text-center">
+        <div class="w-11 h-11 rounded-xl bg-ricko-yellow/15 border border-ricko-yellow/40 text-ricko-yellow text-xl flex items-center justify-center mx-auto">
+          🔒
+        </div>
+        <h3 class="text-xl font-black text-white">Creator-Only Vault — Restricted Access</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          <b class="text-ricko-yellow">Customers are strictly restricted from entering the Creator Vault.</b> Enter the valid Creator Passcode to unlock release settings, pricing edits, ebook publishing, and Live Sync distribution.
+        </p>
+        <form id="vaultAuthForm" class="space-y-3 text-left">
+          <input id="vaultPassInput" type="password" required autocomplete="off" placeholder="Enter Creator Passcode" class="ricko-input w-full rounded-xl px-3.5 py-2.5 font-mono text-xs" />
+          <div id="vaultAuthError" class="hidden p-2.5 rounded-lg bg-rose-950/70 border border-rose-500/40 font-mono text-[11px] text-rose-300">
+            ACCESS DENIED: Invalid Creator Passcode. This vault is restricted to the creator only.
+          </div>
+          <button type="submit" class="btn-yellow w-full py-3 rounded-xl text-xs uppercase tracking-wider">
+            Verify Creator Passcode
+          </button>
+        </form>
+      </div>
+
+      <!-- Vault Workspace View -->
+      <div id="vaultWorkspaceView" class="hidden p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3 font-mono text-xs">
+          <button type="button" id="vTabApp" onclick="switchVaultTab('app')" class="btn-yellow px-3.5 py-2 rounded-lg text-xs">
+            App, Pricing &amp; Live Sync
+          </button>
+          <button type="button" id="vTabPython" onclick="switchVaultTab('python')" class="btn-glass px-3.5 py-2 rounded-lg text-xs">
+            Python 3.11.8 Access &amp; Build Tools
+          </button>
+          <button type="button" id="vTabEbooks" onclick="switchVaultTab('ebooks')" class="btn-glass px-3.5 py-2 rounded-lg text-xs">
+            Ebooks Publisher &amp; Manager
+          </button>
+        </div>
+
+        <!-- TAB 1: APP, PRICING, LIVE SYNC & MACHINE ID REQUESTS -->
+        <div id="vaultPanelApp" class="space-y-6">
+          <form id="vaultAppConfigForm" class="glass-card-sub rounded-xl p-4 space-y-4">
+            <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">RICKCO DESKTOP RELEASE, PRICING ($20 / $45 / $70) &amp; CHANNELS</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Attach Local Installer (.exe / .zip)</label>
+                <input id="vLocalFile" type="file" accept=".exe,.zip,.msi,.7z" class="ricko-input w-full rounded-lg px-3 py-2 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-ricko-yellow file:text-obsidian-950 file:font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Direct Download URL</label>
+                <input id="vDownloadUrl" type="url" placeholder="https://..." class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Release File Name</label>
+                <input id="vFileName" type="text" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Version</label>
+                <input id="vVersion" type="text" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">File Size</label>
+                <input id="vFileSize" type="text" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+            </div>
+
+            <!-- Editable Subscription Pricing ($20 Weekly, $45 Monthly, $70 Annually) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 rounded-xl bg-obsidian-950/75 border border-ricko-yellow/20">
+              <div>
+                <label class="block text-[11px] font-bold text-ricko-yellow mb-1">Weekly Price (USD)</label>
+                <input id="vPriceWeekly" type="number" min="1" step="1" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-ricko-yellow mb-1">Monthly Price (USD)</label>
+                <input id="vPriceMonthly" type="number" min="1" step="1" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-ricko-yellow mb-1">Annually Price (USD)</label>
+                <input id="vPriceAnnually" type="number" min="1" step="1" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs text-white font-bold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">SHA-256 Checksum</label>
+              <input id="vSha256" type="text" required class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs text-ricko-yellow" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Release Notes</label>
+              <textarea id="vNotes" rows="2" class="ricko-input w-full rounded-lg px-3 py-2 text-xs"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Telegram Handle</label>
+                <input id="vTgHandle" type="text" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">WhatsApp Number</label>
+                <input id="vWaNumber" type="text" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Activation Email</label>
+                <input id="vEmail" type="email" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-white/10">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Hosted Remote Config JSON URL (optional)</label>
+                <input id="vRemoteConfigUrl" type="url" placeholder="https://your-host.com/ricko-config.json" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Change Creator Vault Passcode</label>
+                <input id="vNewPasscode" type="password" autocomplete="off" placeholder="Leave blank to keep current passcode" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-obsidian-950/85 border border-ricko-yellow/25 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold text-ricko-yellow uppercase">LIVE SYNC CUSTOMER LINK &amp; JSON CONFIG</span>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  <button type="button" onclick="generateAndCopyShareUrl()" class="btn-glass px-2.5 py-1 rounded-lg">Copy Live Sync URL</button>
+                  <button type="button" onclick="exportConfigJson()" class="btn-glass px-2.5 py-1 rounded-lg">Export JSON</button>
+                  <label class="btn-glass px-2.5 py-1 rounded-lg cursor-pointer">
+                    Import JSON
+                    <input type="file" accept=".json,application/json" onchange="importConfigJsonFile(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <input id="zeroConfigShareUrl" type="text" readonly class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-[11px] text-ricko-yellow" />
+              <p class="text-[11px] text-slate-400">
+                Share the Live Sync URL or host <code class="text-slate-200">ricko-config.json</code> as <code class="text-slate-200">config.json</code> so changes apply across customer devices automatically.
+              </p>
+            </div>
+
+            <button type="submit" class="btn-yellow w-full py-3 rounded-xl text-xs uppercase tracking-wider">
+              Save Release, Pricing &amp; Sync Settings
+            </button>
+          </form>
+
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">SUBMITTED MACHINE ID REQUESTS (<span id="vaultRequestCount">0</span>)</div>
+            <div id="vaultRequestsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PYTHON 3.11.8 ACCESS & BUILD TOOLS -->
+        <div id="vaultPanelPython" class="hidden space-y-5">
+          <div class="glass-card-sub rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">PYTHON 3.11.8 RUNTIME ACCESS</div>
+                <p class="text-xs text-slate-300 mt-1">
+                  Python 3.11.8 runtime links and build helpers for compiling or running Ricko components. Toggle customer access below if you want customers to see a Python 3.11.8 button on the portal.
+                </p>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-mono text-ricko-yellow cursor-pointer shrink-0">
+                <input id="exposePythonToCustomers" type="checkbox" onchange="togglePythonCustomerVisibility(this.checked)" class="rounded border-ricko-yellow/50 bg-obsidian-950 text-ricko-yellow focus:ring-0" />
+                <span>Show Python 3.11.8 to Customers</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <a href="https://www.python.org/ftp/python/3.11.8/python-3.11.8-amd64.exe" target="_blank" rel="noopener noreferrer" class="btn-yellow py-2.5 px-3 rounded-xl text-xs text-center font-mono">
+                ⬇ Win64 Installer (.exe)
+              </a>
+              <a href="https://www.python.org/ftp/python/3.11.8/python-3.11.8-embed-amd64.zip" target="_blank" rel="noopener noreferrer" class="btn-glass py-2.5 px-3 rounded-xl text-xs text-center font-mono">
+                ⬇ Win64 Embeddable (.zip)
+              </a>
+              <a href="https://www.python.org/downloads/release/python-3118/" target="_blank" rel="noopener noreferrer" class="btn-glass py-2.5 px-3 rounded-xl text-xs text-center font-mono">
+                🌐 Official 3.11.8 Release
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-card-sub rounded-xl p-4 space-y-3">
+            <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">BUILD &amp; ENVIRONMENT COMMANDS</div>
+            <div class="space-y-2 font-mono text-[11px]">
+              <div class="p-3 rounded-lg bg-obsidian-950 border border-white/10 flex items-center justify-between gap-2">
+                <code class="text-slate-200 overflow-x-auto">py -3.11 -m pip install --upgrade pip pyinstaller</code>
+                <button type="button" onclick="copyTextToClipboard('py -3.11 -m pip install --upgrade pip pyinstaller', 'Copied pip install command')" class="btn-glass px-2.5 py-1 rounded text-[10px] shrink-0">Copy</button>
+              </div>
+              <div class="p-3 rounded-lg bg-obsidian-950 border border-white/10 flex items-center justify-between gap-2">
+                <code class="text-slate-200 overflow-x-auto">py -3.11 -m PyInstaller --noconfirm --onefile --name Ricko_v3.2.4_Client_Win64 app.py</code>
+                <button type="button" onclick="copyTextToClipboard('py -3.11 -m PyInstaller --noconfirm --onefile --name Ricko_v3.2.4_Client_Win64 app.py', 'Copied PyInstaller build command')" class="btn-glass px-2.5 py-1 rounded text-[10px] shrink-0">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: EBOOKS PUBLISHER & MANAGER -->
+        <div id="vaultPanelEbooks" class="hidden space-y-5">
+          <form id="vaultEbookForm" class="glass-card-sub rounded-xl p-4 space-y-4 border border-ricko-yellow/25">
+            <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">PUBLISH NEW TRADING EBOOK TO HUB</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Ebook Title *</label>
+                <input id="vebTitle" type="text" required placeholder="e.g. Strict A+ Risk & Session Guide" class="ricko-input w-full rounded-lg px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Category *</label>
+                <input id="vebCategory" type="text" required placeholder="e.g. Price Action, Risk Management" class="ricko-input w-full rounded-lg px-3 py-2 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Author / Level *</label>
+                <input id="vebAuthor" type="text" required placeholder="e.g. Ricko Desk · All Levels" class="ricko-input w-full rounded-lg px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Pages *</label>
+                <input id="vebPages" type="number" min="1" required value="40" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Download / File URL (optional)</label>
+              <input id="vebUrl" type="url" placeholder="https://example.com/ebook.pdf" class="ricko-input w-full rounded-lg px-3 py-2 font-mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Summary *</label>
+              <textarea id="vebSummary" rows="2" required placeholder="Short overview of what readers learn..." class="ricko-input w-full rounded-lg px-3 py-2 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Study Notes / Chapter Outline *</label>
+              <textarea id="vebNotes" rows="3" required placeholder="Chapters or key notes shown in the reader modal..." class="ricko-input w-full rounded-lg px-3 py-2 text-xs"></textarea>
+            </div>
+            <button type="submit" class="btn-yellow px-4 py-2.5 rounded-xl text-xs">
+              Publish Ebook to Library
+            </button>
+          </form>
+
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs font-bold text-ricko-yellow uppercase">PUBLISHED EBOOKS (<span id="vaultEbooksCount">0</span>)</div>
+            <div id="vaultEbooksList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-obsidian-950/95 backdrop-blur-xl border border-ricko-yellow/50 shadow-2xl flex items-center gap-2 text-xs font-semibold text-white">
+      <span class="w-2 h-2 rounded-full bg-ricko-yellow"></span>
+      <span id="toastText">Ready</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TOAST & CLIPBOARD HELPERS
+    // =========================================================================
+    const toastEl = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Copy failed — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Specular highlight on hover
+    document.querySelectorAll('.specular-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Live GMT Clock in Header
+    function updateGmtClock() {
+      const now = new Date();
+      const gmt = now.toISOString().slice(11, 19) + ' GMT';
+      const el = document.getElementById('gmtClockTop');
+      if (el) el.textContent = gmt;
+    }
+    updateGmtClock();
+    setInterval(updateGmtClock, 1000);
+
+    // =========================================================================
+    // STATE & PERSISTENCE (WITH ZERO-CONFIG URL HASH SUPPORT)
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      fileName: 'Ricko_v3.2.4_Client_Win64.zip',
+      version: 'v3.2.4',
+      fileSize: '48.6 MB',
+      updatedAt: 'Dec 12, 2026',
+      sha256: '8f4e2a91c07d63b5e19a4f28d60c7b3e91a54f8c2d0e6b7194a3c85f12e09b4a',
+      notes: 'Strict (A+ only) structural signal filtering, hardware-locked license verification, session killzone awareness, and disciplined risk guardrails.',
+      downloadUrl: '',
+      pricing: {
+        weekly: 20,
+        monthly: 45,
+        annually: 70,
+      },
+      remoteConfigUrl: '',
+      tgHandle: '@RickoForexAdmin',
+      waNumber: '+233500000000',
+      email: 'activate@rickoforex.com',
+      exposePython3118: false,
+    };
+
+    const DEFAULT_EBOOKS = [
+      {
+        id: 'eb-1',
+        title: 'Patient Price Action & Liquidity Foundations',
+        category: 'Price Action',
+        author: 'Ricko Desk · Beginner',
+        pages: 48,
+        url: '',
+        summary: 'Learn how institutional liquidity sweeps, session highs/lows, and clean swing structure shape high-probability entries.',
+        notes: 'Chapter 1: Reading Swing Highs & Lows Without Noise\nChapter 2: Asian Range vs. London & NY Expansion\nChapter 3: Waiting for Confirmation Candles Instead of Chasing',
+      },
+      {
+        id: 'eb-2',
+        title: '0.01 Micro-Lot Risk & Drawdown Protection',
+        category: 'Risk Management',
+        author: 'Ricko Desk · All Levels',
+        pages: 36,
+        url: '',
+        summary: 'Practical guide to position sizing, stop-loss placement beyond invalidation, and surviving losing streaks calmly.',
+        notes: 'Chapter 1: Calculating Lot Size from Stop Distance\nChapter 2: Why Stop-Loss Placement Must Reflect Market Structure\nChapter 3: Enforcing Daily Loss Caps & Emotional Resets',
+      },
+      {
+        id: 'eb-3',
+        title: 'Breakouts, Pullbacks & 1:2 / 1:3 Execution',
+        category: 'Execution',
+        author: 'Ricko Desk · Intermediate',
+        pages: 54,
+        url: '',
+        summary: 'Structured rules for managing breakouts, order-block pullbacks, and asymmetric 1:2 and 1:3 reward-to-risk targets.',
+        notes: 'Chapter 1: Filtering False Breakouts Around Key Levels\nChapter 2: Entering Order Block Pullbacks with Discipline\nChapter 3: Scaling & Protecting 1:2 and 1:3 Targets',
+      },
+    ];
+
+    const STRATEGIES = [
+      {
+        title: 'Liquidity Sweep & Reversal',
+        category: 'Reversal',
+        timeframe: 'M15 – H1',
+        rr: '1:2 to 1:3',
+        setup: 'Price pushes just beyond a clear equal high/low or session sweep level into a higher-timeframe supply/demand zone.',
+        entry: 'Enter after liquidity is swept and price prints a strong rejection/engulfing candle back inside range.',
+        stop: 'Place just beyond the sweep wick high (for sells) or sweep wick low (for buys) plus a small spread buffer.',
+        target: 'First target at opposing liquidity/range midpoint (1:2); runner toward next major structural level (1:3).',
+        riskNote: 'Avoid trading sweeps right into high-impact news spikes unless spread and slippage are accounted for.',
+      },
+      {
+        title: 'Order Block Pullback',
+        category: 'Continuation',
+        timeframe: 'M15 – H4',
+        rr: '1:2 to 1:3',
+        setup: 'An impulsive displacement move breaks prior structure, leaving a clean unmitigated bullish or bearish order block.',
+        entry: 'Wait patiently for price to retrace into the order block zone and confirm direction with lower-timeframe structure.',
+        stop: 'Place beyond the outer boundary of the order block where the impulse originated.',
+        target: 'Target the continuation swing high/low or measured move at 1:2 / 1:3 R:R.',
+        riskNote: 'If price slices cleanly through the order block with strong momentum, do not force a bounce.',
+      },
+      {
+        title: 'Bullish / Bearish Flag Breakout',
+        category: 'Breakout',
+        timeframe: 'M15 – H1',
+        rr: '1:2+',
+        setup: 'Strong trend pole followed by a tight, orderly counter-trend channel or consolidation flag.',
+        entry: 'Enter on a confirmed candle close breaking the flag boundary in the direction of the dominant trend.',
+        stop: 'Place below the most recent swing inside the flag (for bullish flags) or above the swing high (for bearish flags).',
+        target: 'Project the pole height or next key liquidity pool while maintaining at least 1:2 R:R.',
+        riskNote: 'Wide, choppy channels with overlapping wicks are lower quality than tight, controlled flags.',
+      },
+      {
+        title: 'Double Top / Double Bottom Neckline Break',
+        category: 'Reversal',
+        timeframe: 'M15 – H4',
+        rr: '1:2 to 1:3',
+        setup: 'Two comparable highs (Double Top) or lows (Double Bottom) form at resistance/support with a clear intervening neckline.',
+        entry: 'Enter on a decisive neckline break and retest confirmation.',
+        stop: 'Place above the second top (Double Top) or below the second bottom (Double Bottom).',
+        target: 'Measure pattern height from peak/trough to neckline and project downward/upward.',
+        riskNote: 'Wait for neckline confirmation rather than anticipating reversals mid-air.',
+      },
+      {
+        title: 'Straddle Breakout Setup',
+        category: 'Breakout',
+        timeframe: 'M5 – M15',
+        rr: '1:2',
+        setup: 'Tight pre-session or pre-catalyst compression range with defined upper and lower boundaries.',
+        entry: 'Place or trigger pending stop orders above range high and below range low with independent stops; cancel opposite side once triggered.',
+        stop: 'Each side carries its own strict stop-loss back inside the failed breakout zone.',
+        target: 'Aim for at least 1:2 R:R or nearby session high/low liquidity.',
+        riskNote: 'Keep lot size conservative (e.g. 0.01 lot) and watch for widened spreads during volatile releases.',
+      },
+      {
+        title: 'London Killzone Continuation',
+        category: 'Continuation',
+        timeframe: 'M15',
+        rr: '1:2 to 1:3',
+        setup: 'London open pushes cleanly out of the Asian session range in alignment with higher-timeframe structure.',
+        entry: 'Enter on the first pullback into the broken range edge or minor M15 swing level.',
+        stop: 'Place below the pullback low (for buys) or above the pullback high (for sells).',
+        target: 'Target opposing liquidity pool or 1:2 to 1:3 R:R.',
+        riskNote: 'Avoid chasing extended candles if price has already traveled far from the session open.',
+      },
+      {
+        title: '1:2 / 1:3 Asymmetric R:R Rule',
+        category: 'Risk & R:R',
+        timeframe: 'All TFs',
+        rr: '1:2 – 1:3',
+        setup: 'Any valid structure setup where distance to nearest logical target is at least 2x–3x the distance to invalidation.',
+        entry: 'Skip setups with tight structure ceilings that cap reward below 1:2 R:R.',
+        stop: 'Fixed strictly at structural invalidation—never moved wider.',
+        target: 'Take structured partial or full profit at 1:2 or 1:3 R:R before major opposing obstacles.',
+        riskNote: 'Consistent 1:2+ R:R allows profitability even without a 70%+ win rate.',
+      },
+      {
+        title: 'Daily Drawdown Circuit Breaker',
+        category: 'Risk & R:R',
+        timeframe: 'All TFs',
+        rr: 'Capital Shield',
+        setup: 'Pre-session risk rule capping total daily equity loss (for example 3% of account equity or fixed dollar cap).',
+        entry: 'Only take A+ setups while within daily risk allowance and position limits.',
+        stop: 'Every trade uses a defined stop-loss and micro-lot sizing (such as 0.01 lot).',
+        target: 'Lock in gains and stop trading for the session once daily target or loss cap is reached.',
+        riskNote: 'Stopping after your daily loss limit prevents tilt and protects your account for tomorrow.',
+      },
+    ];
+
+    const signupModalEl = document.getElementById('startupSignupModal');
+
+    function openStartupModal() {
+      selectAuthProvider(selectedAuthProvider || 'Email');
+      signupModalEl.classList.remove('hidden');
+    }
+
+    // Check URL query (?cfg=...) or hash (#cfg=...) for Live Sync Customer Links
+    function loadConfigFromUrlIfPresent() {
+      try {
+        const searchParams = new URLSearchParams(window.location.search || '');
+        const hashStr = window.location.hash || '';
+        const hashMatch = hashStr.match(/cfg=([A-Za-z0-9\-_=]+)/);
+        const rawEncoded = searchParams.get('cfg') || (hashMatch ? hashMatch[1] : null);
+        if (!rawEncoded) return null;
+        const b64 = rawEncoded.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const parsed = JSON.parse(jsonStr);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function normalizeConfig(raw) {
+      const merged = {
+        ...DEFAULT_CONFIG,
+        ...(raw || {}),
+        pricing: {
+          ...DEFAULT_CONFIG.pricing,
+          ...((raw && raw.pricing) || {}),
+        },
+      };
+      merged.pricing.weekly = Number(merged.pricing.weekly) > 0 ? Number(merged.pricing.weekly) : 20;
+      merged.pricing.monthly = Number(merged.pricing.monthly) > 0 ? Number(merged.pricing.monthly) : 45;
+      merged.pricing.annually = Number(merged.pricing.annually) > 0 ? Number(merged.pricing.annually) : 70;
+      return merged;
+    }
+
+    const urlConfig = loadConfigFromUrlIfPresent();
+    let appConfig = normalizeConfig({
+      ...(JSON.parse(localStorage.getItem('ricko_app_config') || 'null') || {}),
+      ...(urlConfig || {}),
+    });
+    if (urlConfig) {
+      localStorage.setItem('ricko_app_config', JSON.stringify(appConfig));
+      if (Array.isArray(urlConfig.ebooks)) {
+        localStorage.setItem('ricko_ebooks_list', JSON.stringify(urlConfig.ebooks));
+      }
+    }
+
+    let attachedFileBlobUrl = null;
+    let memberProfile = JSON.parse(localStorage.getItem('ricko_member_profile') || 'null');
+    let machineIdRequests = JSON.parse(localStorage.getItem('ricko_machine_id_requests') || '[]');
+    let ebooksList = JSON.parse(localStorage.getItem('ricko_ebooks_list') || 'null') || [...DEFAULT_EBOOKS];
+    let creatorPasscode = localStorage.getItem('ricko_creator_passcode') || 'RICKO-ADMIN-2026';
+    let creatorUnlocked = false;
+    let selectedAuthProvider = 'Email';
+    let selectedStrategyCategory = 'All';
+    let lastFormattedDispatchText = '';
+
+    // =========================================================================
+    // 2. DOWNLOAD CENTER, PRICING ($20 / $45 / $70) & PUBLIC CONFIG RENDERING
+    // =========================================================================
+    function getPricingTiers() {
+      const p = appConfig.pricing || DEFAULT_CONFIG.pricing;
+      return [
+        {
+          id: 'Weekly',
+          label: 'Weekly Pass',
+          price: p.weekly,
+          cadence: '/ week',
+          badge: '7-DAY ACCESS',
+          desc: 'Ideal for testing Ricko setups, 0.01 micro-lot discipline, and session timing over a full trading week.',
+          features: [
+            'Ricko Windows x64 Desktop Package',
+            'Beginner Guide + Full Strategies Library',
+            'Trading Ebooks Hub Access',
+            'Creator Machine ID Activation Support',
+          ],
+          featured: false,
+        },
+        {
+          id: 'Monthly',
+          label: 'Monthly VIP',
+          price: p.monthly,
+          cadence: '/ month',
+          badge: 'MOST POPULAR',
+          desc: 'Full 30-day access for active traders executing structured setups with disciplined risk rules.',
+          features: [
+            'Everything in Weekly Pass',
+            'Priority Machine ID Activation Queue',
+            'All Current & New Trading Ebooks',
+            'Direct Telegram / WhatsApp / Email Support',
+          ],
+          featured: true,
+        },
+        {
+          id: 'Annually',
+          label: 'Annual Desk',
+          price: p.annually,
+          cadence: '/ year',
+          badge: 'BEST VALUE',
+          desc: 'Full 12-month membership with maximum savings for long-term consistency and recurring updates.',
+          features: [
+            'Everything in Monthly VIP',
+            'Full 12-Month Coverage at $70/yr',
+            'Ongoing Release & Ebook Updates',
+            'Dedicated Creator Onboarding Assistance',
+          ],
+          featured: false,
+        },
+      ];
+    }
+
+    function renderPricingAndTierSelect() {
+      const tiers = getPricingTiers();
+      const grid = document.getElementById('pricingCardsGrid');
+      const selectEl = document.getElementById('actTier');
+      const previousSelection = selectEl.value || 'Monthly';
+
+      grid.innerHTML = tiers
+        .map(
+          (t) => `
+          <article class="glass-card specular-card rounded-2xl p-6 flex flex-col justify-between gap-5 ${
+            t.featured ? 'border-2 border-ricko-yellow shadow-[0_0_35px_rgba(255,214,10,0.18)]' : ''
+          }">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded ${
+                  t.featured ? 'bg-ricko-yellow text-obsidian-950 font-black' : 'bg-ricko-yellow/15 text-ricko-yellow border border-ricko-yellow/35 font-bold'
+                }">${t.badge}</span>
+                <span class="text-slate-400 uppercase">${t.id}</span>
+              </div>
+              <h3 class="text-xl font-black text-white">${t.label}</h3>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-4xl font-black text-ricko-yellow">$${t.price}</span>
+                <span class="font-mono text-xs text-slate-400">${t.cadence}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${t.desc}</p>
+              <ul class="space-y-2 pt-2 border-t border-white/10 text-xs text-slate-200">
+                ${t.features.map((f) => `<li class="flex items-start gap-2"><span class="text-ricko-yellow font-bold">✓</span><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" onclick="selectPlanForActivation('${t.id}')" class="${
+              t.featured ? 'btn-yellow' : 'btn-glass'
+            } w-full py-3 rounded-xl text-xs uppercase tracking-wider">
+              Choose ${t.id} ($${t.price})
+            </button>
+          </article>
+        `
+        )
+        .join('');
+
+      selectEl.innerHTML = tiers
+        .map((t) => `<option value="${t.id}">${t.label} — $${t.price} ${t.cadence}</option>`)
+        .join('');
+
+      const hasPrev = tiers.some((t) => t.id === previousSelection);
+      selectEl.value = hasPrev ? previousSelection : 'Monthly';
+    }
+
+    function selectPlanForActivation(tierId) {
+      const selectEl = document.getElementById('actTier');
+      if (selectEl) {
+        selectEl.value = tierId;
+      }
+      const target = document.getElementById('activate');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      const selectedTier = getPricingTiers().find((t) => t.id === tierId);
+      showToast(`Selected ${selectedTier ? `${selectedTier.label} ($${selectedTier.price})` : tierId}`);
+    }
+
+    function renderPublicPortal() {
+      document.getElementById('topBarVersion').textContent = appConfig.version;
+      document.getElementById('heroVersionPill').textContent = `${appConfig.version} · Win64`;
+      document.getElementById('dlFileName').textContent = appConfig.fileName;
+      document.getElementById('dlFileSize').textContent = appConfig.fileSize;
+      document.getElementById('dlUpdated').textContent = appConfig.updatedAt;
+      document.getElementById('dlSha256').textContent = appConfig.sha256;
+      document.getElementById('dlNotes').textContent = appConfig.notes;
+
+      document.getElementById('portalTgDisplay').textContent = appConfig.tgHandle;
+      document.getElementById('portalWaDisplay').textContent = appConfig.waNumber;
+      document.getElementById('portalEmailDisplay').textContent = appConfig.email;
+
+      const pyBtn = document.getElementById('publicPython311Btn');
+      if (appConfig.exposePython3118) {
+        pyBtn.classList.remove('hidden');
+        pyBtn.classList.add('inline-flex');
+      } else {
+        pyBtn.classList.add('hidden');
+        pyBtn.classList.remove('inline-flex');
+      }
+
+      renderPricingAndTierSelect();
+    }
+
+    function continueAsGuest() {
+      signupModalEl.classList.add('hidden');
+      sessionStorage.setItem('ricko_startup_dismissed', '1');
+    }
+
+    function selectAuthProvider(provider) {
+      selectedAuthProvider = provider;
+      document.querySelectorAll('.provider-btn').forEach((btn) => {
+        const active = btn.dataset.provider === provider;
+        btn.className = active
+          ? 'provider-btn btn-yellow py-2.5 px-2 rounded-xl text-center'
+          : 'provider-btn btn-glass py-2.5 px-2 rounded-xl text-center';
+      });
+
+      const label = document.getElementById('signupIdentifierLabel');
+      const input = document.getElementById('signupIdentifier');
+      const submitBtn = document.getElementById('signupSubmitBtn');
+      submitBtn.textContent = `Sign Up with ${provider}`;
+
+      if (provider === 'Email') {
+        label.textContent = 'Email Address *';
+        input.placeholder = 'trader@example.com';
+      } else if (provider === 'Phone') {
+        label.textContent = 'Phone Number *';
+        input.placeholder = '+233 50 000 0000';
+      } else if (provider === 'Apple ID') {
+        label.textContent = 'Apple ID Email *';
+        input.placeholder = 'name@icloud.com';
+      } else if (provider === 'X (Twitter)') {
+        label.textContent = 'X (Twitter) Handle *';
+        input.placeholder = '@yourhandle';
+      } else {
+        label.textContent = 'Telegram Username *';
+        input.placeholder = '@yourtelegram';
+      }
+    }
+
+    document.getElementById('startupSignupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const identifier = document.getElementById('signupIdentifier').value.trim();
+      const level = document.getElementById('signupLevel').value;
+
+      memberProfile = {
+        name,
+        provider: selectedAuthProvider,
+        identifier,
+        level,
+      };
+      localStorage.setItem('ricko_member_profile', JSON.stringify(memberProfile));
+      sessionStorage.setItem('ricko_startup_dismissed', '1');
+      renderMemberHeader();
+      signupModalEl.classList.add('hidden');
+      showToast(`Welcome, ${name} (${selectedAuthProvider})`);
+    });
+
+    function signOutMember() {
+      memberProfile = null;
+      localStorage.removeItem('ricko_member_profile');
+      renderMemberHeader();
+      showToast('Signed out of member profile');
+    }
+
+    function renderMemberHeader() {
+      const outEl = document.getElementById('memberPillLoggedOut');
+      const inEl = document.getElementById('memberPillLoggedIn');
+      if (memberProfile) {
+        outEl.classList.add('hidden');
+        inEl.classList.remove('hidden');
+        inEl.classList.add('flex');
+        document.getElementById('memberNameBadge').textContent = memberProfile.name;
+        document.getElementById('memberProviderBadge').textContent = `(${memberProfile.provider})`;
+        const actName = document.getElementById('actName');
+        const actContact = document.getElementById('actContact');
+        if (actName && !actName.value) actName.value = memberProfile.name;
+        if (actContact && !actContact.value) actContact.value = memberProfile.identifier;
+      } else {
+        inEl.classList.add('hidden');
+        inEl.classList.remove('flex');
+        outEl.classList.remove('hidden');
+      }
+    }
+
+    // Show startup modal on initial load unless already dismissed this session or signed in
+    if (!memberProfile && !sessionStorage.getItem('ricko_startup_dismissed')) {
+      setTimeout(() => openStartupModal(), 200);
+    }
+
+    function copySha256() {
+      copyTextToClipboard(appConfig.sha256, 'SHA-256 checksum copied');
+    }
+
+    function downloadOfficialRelease() {
+      if (attachedFileBlobUrl) {
+        const a = document.createElement('a');
+        a.href = attachedFileBlobUrl;
+        a.download = appConfig.fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Downloading ${appConfig.fileName}...`);
+        return;
+      }
+      if (appConfig.downloadUrl && appConfig.downloadUrl.trim()) {
+        window.open(appConfig.downloadUrl.trim(), '_blank', 'noopener,noreferrer');
+        showToast(`Opening download link for ${appConfig.fileName}`);
+        return;
+      }
+      showToast(`Release ${appConfig.fileName} — Creator can set direct URL or attach file in Creator Vault.`);
+    }
+
+    // =========================================================================
+    // 3. MACHINE ID ACTIVATION REQUEST PORTAL
+    // =========================================================================
+    document.getElementById('machineIdForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('actName').value.trim();
+      const contact = document.getElementById('actContact').value.trim();
+      const tierId = document.getElementById('actTier').value;
+      const tierObj = getPricingTiers().find((t) => t.id === tierId);
+      const tierLabel = tierObj ? `${tierObj.label} ($${tierObj.price} ${tierObj.cadence.replace('/', '').trim()})` : tierId;
+      const paymentRef = document.getElementById('actPaymentRef').value.trim();
+      const machineId = document.getElementById('actMachineId').value.trim().toUpperCase();
+
+      const reqObj = {
+        id: 'REQ-' + Date.now().toString(36).toUpperCase(),
+        name,
+        contact,
+        tier: tierLabel,
+        paymentRef,
+        machineId,
+        status: 'Pending Key',
+        createdAt: new Date().toLocaleString(),
+      };
+
+      machineIdRequests.unshift(reqObj);
+      localStorage.setItem('ricko_machine_id_requests', JSON.stringify(machineIdRequests));
+      if (creatorUnlocked) renderVaultRequests();
+
+      lastFormattedDispatchText =
+`RICKO FOREX TRADING — MACHINE ID ACTIVATION REQUEST
+Request ID: ${reqObj.id}
+Name: ${name}
+Contact: ${contact}
+Subscription Plan: ${tierLabel}
+Payment Ref: ${paymentRef}
+Machine ID: ${machineId}`;
+
+      document.getElementById('dispatchMessagePreview').textContent = lastFormattedDispatchText;
+      const encoded = encodeURIComponent(lastFormattedDispatchText);
+      const tgClean = appConfig.tgHandle.replace(/^@/, '').trim();
+      const waClean = appConfig.waNumber.replace(/[^0-9]/g, '');
+
+      document.getElementById('dispatchTgLink').href = `https://t.me/${tgClean}?text=${encoded}`;
+      document.getElementById('dispatchWaLink').href = `https://wa.me/${waClean}?text=${encoded}`;
+      document.getElementById('dispatchEmailLink').href = `mailto:${encodeURIComponent(appConfig.email)}?subject=${encodeURIComponent('Ricko Activation Request - ' + machineId)}&body=${encoded}`;
+
+      document.getElementById('dispatchPanel').classList.remove('hidden');
+      showToast('Machine ID request formatted and saved for Creator');
+    });
+
+    function copyFormattedRequest() {
+      if (!lastFormattedDispatchText) return;
+      copyTextToClipboard(lastFormattedDispatchText, 'Formatted Machine ID message copied');
+    }
+
+    // =========================================================================
+    // 5. TRADING STRATEGIES LIBRARY (SEARCH + CATEGORY FILTER)
+    // =========================================================================
+    function setStrategyCategory(cat) {
+      selectedStrategyCategory = cat;
+      document.querySelectorAll('.strat-cat-btn').forEach((btn) => {
+        btn.className = btn.dataset.cat === cat
+          ? 'strat-cat-btn btn-yellow px-3 py-2 rounded-xl'
+          : 'strat-cat-btn btn-glass px-3 py-2 rounded-xl';
+      });
+      renderStrategies();
+    }
+
+    function renderStrategies() {
+      const q = (document.getElementById('strategySearch').value || '').trim().toLowerCase();
+      const grid = document.getElementById('strategiesGrid');
+
+      const filtered = STRATEGIES.filter((s) => {
+        const catMatch = selectedStrategyCategory === 'All' || s.category === selectedStrategyCategory;
+        const textMatch =
+          !q ||
+          s.title.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          s.setup.toLowerCase().includes(q) ||
+          s.entry.toLowerCase().includes(q) ||
+          s.rr.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 glass-card rounded-2xl p-6 text-center text-xs font-mono text-slate-400">No strategies match your search or filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (s) => `
+          <article class="glass-card specular-card rounded-2xl p-6 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="px-2.5 py-0.5 rounded bg-ricko-yellow text-obsidian-950 font-black uppercase">${s.category}</span>
+              <span class="text-slate-300">TF: <b class="text-white">${s.timeframe}</b> · Target R:R: <b class="text-ricko-yellow">${s.rr}</b></span>
+            </div>
+            <h3 class="text-lg font-black text-white">${s.title}</h3>
+            <div class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <p><b class="text-white">Setup Rules:</b> ${s.setup}</p>
+              <p><b class="text-white">Entry Trigger:</b> ${s.entry}</p>
+              <p><b class="text-white">Stop-Loss Placement:</b> ${s.stop}</p>
+              <p><b class="text-white">Target Logic:</b> ${s.target}</p>
+            </div>
+            <div class="pt-2 border-t border-white/10 text-[11px] font-mono text-ricko-yellow/90">
+              Risk Note: ${s.riskNote}
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 6. TRADING EBOOKS HUB (READ, DOWNLOAD & ADD NEW EBOOKS)
+    // =========================================================================
+    function saveEbooks() {
+      localStorage.setItem('ricko_ebooks_list', JSON.stringify(ebooksList));
+    }
+
+    function renderEbooks() {
+      const grid = document.getElementById('ebooksGrid');
+      grid.innerHTML = ebooksList
+        .map(
+          (eb, idx) => `
+          <article class="glass-card specular-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded bg-ricko-yellow/15 border border-ricko-yellow/35 text-ricko-yellow font-bold">${eb.category}</span>
+                <span class="text-slate-400">${eb.pages} pages</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">${eb.title}</h3>
+              <div class="font-mono text-[11px] text-slate-400">${eb.author}</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${eb.summary}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+              <button type="button" onclick="openReadEbookModal(${idx})" class="btn-yellow flex-1 py-2.5 rounded-xl text-xs">
+                📖 Read Notes
+              </button>
+              ${
+                eb.url
+                  ? `<a href="${eb.url}" target="_blank" rel="noopener noreferrer" class="btn-glass px-3.5 py-2.5 rounded-xl text-xs">⬇ File</a>`
+                  : ''
+              }
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      if (creatorUnlocked) renderVaultEbooks();
+    }
+
+    function openAddEbookModal() {
+      document.getElementById('addEbookModal').classList.remove('hidden');
+    }
+
+    function closeAddEbookModal() {
+      document.getElementById('addEbookModal').classList.add('hidden');
+      document.getElementById('addEbookForm').reset();
+    }
+
+    document.getElementById('addEbookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ebooksList.unshift({
+        id: 'eb-' + Date.now(),
+        title: document.getElementById('ebTitle').value.trim(),
+        category: document.getElementById('ebCategory').value.trim(),
+        author: document.getElementById('ebAuthor').value.trim(),
+        pages: Number(document.getElementById('ebPages').value) || 30,
+        url: document.getElementById('ebUrl').value.trim(),
+        summary: document.getElementById('ebSummary').value.trim(),
+        notes: document.getElementById('ebNotes').value.trim(),
+      });
+      saveEbooks();
+      renderEbooks();
+      closeAddEbookModal();
+      showToast('Added new trading ebook to hub');
+    });
+
+    function openReadEbookModal(idx) {
+      const eb = ebooksList[idx];
+      if (!eb) return;
+      document.getElementById('readerModalTag').textContent = eb.category;
+      document.getElementById('readerModalTitle').textContent = eb.title;
+      document.getElementById('readerModalMeta').textContent = `${eb.author} · ${eb.pages} Pages`;
+      document.getElementById('readerModalSummary').textContent = eb.summary;
+      document.getElementById('readerModalNotes').textContent = eb.notes;
+      const linkEl = document.getElementById('readerExternalLink');
+      if (eb.url) {
+        linkEl.href = eb.url;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.classList.add('hidden');
+      }
+      document.getElementById('readEbookModal').classList.remove('hidden');
+    }
+
+    function closeReadEbookModal() {
+      document.getElementById('readEbookModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. LOCKED CREATOR VAULT (DEFAULT: RICKO-ADMIN-2026)
+    // =========================================================================
+    const creatorModalEl = document.getElementById('creatorModal');
+
+    function openCreatorModal() {
+      creatorModalEl.classList.remove('hidden');
+      if (creatorUnlocked) {
+        showVaultWorkspace();
+      } else {
+        document.getElementById('vaultAuthView').classList.remove('hidden');
+        document.getElementById('vaultWorkspaceView').classList.add('hidden');
+        document.getElementById('creatorLockBtn').classList.add('hidden');
+        setTimeout(() => document.getElementById('vaultPassInput').focus(), 100);
+      }
+    }
+
+    function closeCreatorModal() {
+      creatorModalEl.classList.add('hidden');
+    }
+
+    function lockCreatorVault() {
+      creatorUnlocked = false;
+      document.getElementById('headerCreatorLabel').textContent = 'Creator Vault';
+      closeCreatorModal();
+      showToast('Creator Vault locked');
+    }
+
+    document.getElementById('vaultAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('vaultPassInput').value.trim();
+      const errEl = document.getElementById('vaultAuthError');
+      if (entered === creatorPasscode) {
+        creatorUnlocked = false;
+        errEl.classList.add('hidden');
+        creatorUnlocked = true;
+        document.getElementById('vaultPassInput').value = '';
+        document.getElementById('headerCreatorLabel').textContent = 'Creator Vault (Unlocked)';
+        showVaultWorkspace();
+        showToast('Creator Vault unlocked');
+      } else {
+        creatorUnlocked = false;
+        document.getElementById('vaultWorkspaceView').classList.add('hidden');
+        document.getElementById('creatorLockBtn').classList.add('hidden');
+        errEl.classList.remove('hidden');
+        showToast('Access denied — Creator Passcode required');
+      }
+    });
+
+    function showVaultWorkspace() {
+      if (!creatorUnlocked) return;
+      document.getElementById('vaultAuthView').classList.add('hidden');
+      document.getElementById('vaultWorkspaceView').classList.remove('hidden');
+      document.getElementById('creatorLockBtn').classList.remove('hidden');
+
+      document.getElementById('vDownloadUrl').value = appConfig.downloadUrl || '';
+      document.getElementById('vFileName').value = appConfig.fileName;
+      document.getElementById('vVersion').value = appConfig.version;
+      document.getElementById('vFileSize').value = appConfig.fileSize;
+      document.getElementById('vPriceWeekly').value = appConfig.pricing?.weekly ?? 20;
+      document.getElementById('vPriceMonthly').value = appConfig.pricing?.monthly ?? 45;
+      document.getElementById('vPriceAnnually').value = appConfig.pricing?.annually ?? 70;
+      document.getElementById('vSha256').value = appConfig.sha256;
+      document.getElementById('vNotes').value = appConfig.notes;
+      document.getElementById('vTgHandle').value = appConfig.tgHandle;
+      document.getElementById('vWaNumber').value = appConfig.waNumber;
+      document.getElementById('vEmail').value = appConfig.email;
+      const remoteUrlEl = document.getElementById('vRemoteConfigUrl');
+      if (remoteUrlEl) remoteUrlEl.value = appConfig.remoteConfigUrl || '';
+      const newPassEl = document.getElementById('vNewPasscode');
+      if (newPassEl) newPassEl.value = '';
+      document.getElementById('exposePythonToCustomers').checked = !!appConfig.exposePython3118;
+
+      buildLiveSyncUrlField();
+      renderVaultRequests();
+      renderVaultEbooks();
+    }
+
+    function switchVaultTab(tab) {
+      const tApp = document.getElementById('vTabApp');
+      const tPy = document.getElementById('vTabPython');
+      const tEb = document.getElementById('vTabEbooks');
+
+      const pApp = document.getElementById('vaultPanelApp');
+      const pPy = document.getElementById('vaultPanelPython');
+      const pEb = document.getElementById('vaultPanelEbooks');
+
+      [tApp, tPy, tEb].forEach((b) => (b.className = 'btn-glass px-3.5 py-2 rounded-lg text-xs'));
+      [pApp, pPy, pEb].forEach((p) => p.classList.add('hidden'));
+
+      if (tab === 'app') {
+        tApp.className = 'btn-yellow px-3.5 py-2 rounded-lg text-xs';
+        pApp.classList.remove('hidden');
+        renderVaultRequests();
+      } else if (tab === 'python') {
+        tPy.className = 'btn-yellow px-3.5 py-2 rounded-lg text-xs';
+        pPy.classList.remove('hidden');
+      } else {
+        tEb.className = 'btn-yellow px-3.5 py-2 rounded-lg text-xs';
+        pEb.classList.remove('hidden');
+        renderVaultEbooks();
+      }
+    }
+
+    document.getElementById('vLocalFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (attachedFileBlobUrl) URL.revokeObjectURL(attachedFileBlobUrl);
+      attachedFileBlobUrl = URL.createObjectURL(file);
+
+      document.getElementById('vFileName').value = file.name;
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+      document.getElementById('vFileSize').value = `${sizeMb} MB`;
+
+      try {
+        const buf = await file.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256', buf);
+        document.getElementById('vSha256').value = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      } catch (err) {
+        // Keep existing hash if browser crypto digest is unavailable
+      }
+      showToast(`Attached ${file.name}`);
+    });
+
+    document.getElementById('vaultAppConfigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!creatorUnlocked) return;
+      const newPassEl = document.getElementById('vNewPasscode');
+      const newPass = newPassEl ? newPassEl.value.trim() : '';
+      if (newPass) {
+        creatorPasscode = newPass;
+        localStorage.setItem('ricko_creator_passcode', creatorPasscode);
+      }
+
+      const remoteUrlEl = document.getElementById('vRemoteConfigUrl');
+      const remoteConfigUrl = remoteUrlEl ? remoteUrlEl.value.trim() : (appConfig.remoteConfigUrl || '');
+
+      appConfig = normalizeConfig({
+        ...appConfig,
+        downloadUrl: document.getElementById('vDownloadUrl').value.trim(),
+        fileName: document.getElementById('vFileName').value.trim(),
+        version: document.getElementById('vVersion').value.trim(),
+        fileSize: document.getElementById('vFileSize').value.trim(),
+        pricing: {
+          weekly: Number(document.getElementById('vPriceWeekly').value) || 20,
+          monthly: Number(document.getElementById('vPriceMonthly').value) || 45,
+          annually: Number(document.getElementById('vPriceAnnually').value) || 70,
+        },
+        sha256: document.getElementById('vSha256').value.trim(),
+        notes: document.getElementById('vNotes').value.trim(),
+        tgHandle: document.getElementById('vTgHandle').value.trim() || '@RickoForexAdmin',
+        waNumber: document.getElementById('vWaNumber').value.trim() || '+233500000000',
+        email: document.getElementById('vEmail').value.trim() || 'activate@rickoforex.com',
+        remoteConfigUrl,
+        updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      });
+
+      localStorage.setItem('ricko_app_config', JSON.stringify(appConfig));
+      renderPublicPortal();
+      buildLiveSyncUrlField();
+      showToast('Saved changes & updated Live Sync URL');
+    });
+
+    function buildSyncPayload() {
+      return {
+        fileName: appConfig.fileName,
+        version: appConfig.version,
+        fileSize: appConfig.fileSize,
+        updatedAt: appConfig.updatedAt,
+        sha256: appConfig.sha256,
+        notes: appConfig.notes,
+        downloadUrl: appConfig.downloadUrl,
+        pricing: appConfig.pricing,
+        remoteConfigUrl: appConfig.remoteConfigUrl,
+        tgHandle: appConfig.tgHandle,
+        waNumber: appConfig.waNumber,
+        email: appConfig.email,
+        exposePython3118: !!appConfig.exposePython3118,
+        ebooks: ebooksList,
+      };
+    }
+
+    function buildLiveSyncUrlField() {
+      const payload = buildSyncPayload();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      const cleanBase = `${window.location.origin}${window.location.pathname}`;
+      const syncUrl = `${cleanBase}?cfg=${encoded}`;
+      const field = document.getElementById('zeroConfigShareUrl');
+      if (field) field.value = syncUrl;
+      return syncUrl;
+    }
+
+    function generateAndCopyShareUrl() {
+      if (!creatorUnlocked) return;
+      const syncUrl = buildLiveSyncUrlField();
+      copyTextToClipboard(syncUrl, 'Live Sync customer URL copied');
+    }
+
+    function exportConfigJson() {
+      if (!creatorUnlocked) return;
+      const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ricko-config.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Exported ricko-config.json');
+    }
+
+    function importConfigJsonFile(event) {
+      if (!creatorUnlocked) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          appConfig = normalizeConfig({
+            ...appConfig,
+            ...parsed,
+            updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          });
+          localStorage.setItem('ricko_app_config', JSON.stringify(appConfig));
+          if (Array.isArray(parsed.ebooks)) {
+            ebooksList = parsed.ebooks;
+            saveEbooks();
+            renderEbooks();
+          }
+          renderPublicPortal();
+          showVaultWorkspace();
+          showToast('Imported JSON config & applied changes');
+        } catch (err) {
+          showToast('Invalid JSON config file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function syncFromRemoteConfigIfConfigured() {
+      const candidateUrls = [];
+      if (appConfig.remoteConfigUrl && appConfig.remoteConfigUrl.trim()) {
+        candidateUrls.push(appConfig.remoteConfigUrl.trim());
+      } else if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const basePath = window.location.pathname.replace(/[^/]*$/, '');
+        candidateUrls.push(`${window.location.origin}${basePath}config.json`);
+      }
+
+      for (const cfgUrl of candidateUrls) {
+        try {
+          const sep = cfgUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${cfgUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const remoteData = await res.json();
+          if (remoteData && typeof remoteData === 'object') {
+            appConfig = normalizeConfig({ ...appConfig, ...remoteData });
+            localStorage.setItem('ricko_app_config', JSON.stringify(appConfig));
+            if (Array.isArray(remoteData.ebooks)) {
+              ebooksList = remoteData.ebooks;
+              saveEbooks();
+              renderEbooks();
+            }
+            renderPublicPortal();
+            break;
+          }
+        } catch (e) {
+          // Optional hosted config.json not present; keep current synced/local config
+        }
+      }
+    }
+
+    function renderVaultRequests() {
+      const container = document.getElementById('vaultRequestsList');
+      document.getElementById('vaultRequestCount').textContent = machineIdRequests.length;
+
+      if (!machineIdRequests.length) {
+        container.innerHTML = `<div class="p-3.5 rounded-xl bg-obsidian-950/75 border border-white/10 text-xs font-mono text-slate-400">No Machine ID requests submitted yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = machineIdRequests
+        .map(
+          (r, i) => `
+          <div class="p-3.5 rounded-xl bg-obsidian-950/85 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-white">${r.name}</span>
+                <span class="text-slate-400">(${r.contact})</span>
+                <span class="px-2 py-0.5 rounded text-[10px] ${
+                  r.status === 'Issued' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-ricko-yellow/20 text-ricko-yellow'
+                }">${r.status}</span>
+              </div>
+              <div class="text-ricko-yellow font-bold">MACHINE ID: ${r.machineId}</div>
+              <div class="text-[11px] text-slate-400">${r.tier} · Ref: ${r.paymentRef} · ${r.createdAt}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="copyMachineIdItem(${i})" class="btn-glass px-3 py-1.5 rounded-lg text-[11px]">Copy ID</button>
+              ${
+                r.status !== 'Issued'
+                  ? `<button type="button" onclick="markMachineIdIssued(${i})" class="btn-yellow px-3 py-1.5 rounded-lg text-[11px]">Mark Issued</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function copyMachineIdItem(i) {
+      const item = machineIdRequests[i];
+      if (!item) return;
+      copyTextToClipboard(item.machineId, `Copied Machine ID: ${item.machineId}`);
+    }
+
+    function markMachineIdIssued(i) {
+      if (!machineIdRequests[i]) return;
+      machineIdRequests[i].status = 'Issued';
+      localStorage.setItem('ricko_machine_id_requests', JSON.stringify(machineIdRequests));
+      renderVaultRequests();
+      showToast('Marked Machine ID request as Issued');
+    }
+
+    function togglePythonCustomerVisibility(checked) {
+      if (!creatorUnlocked) return;
+      appConfig = normalizeConfig({
+        ...appConfig,
+        exposePython3118: !!checked,
+      });
+      localStorage.setItem('ricko_app_config', JSON.stringify(appConfig));
+      renderPublicPortal();
+      buildLiveSyncUrlField();
+      showToast(checked ? 'Python 3.11.8 button shown to customers' : 'Python 3.11.8 button hidden from customers');
+    }
+
+    document.getElementById('vaultEbookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!creatorUnlocked) return;
+      ebooksList.unshift({
+        id: 'eb-' + Date.now(),
+        title: document.getElementById('vebTitle').value.trim(),
+        category: document.getElementById('vebCategory').value.trim(),
+        author: document.getElementById('vebAuthor').value.trim(),
+        pages: Number(document.getElementById('vebPages').value) || 30,
+        url: document.getElementById('vebUrl').value.trim(),
+        summary: document.getElementById('vebSummary').value.trim(),
+        notes: document.getElementById('vebNotes').value.trim(),
+      });
+      saveEbooks();
+      renderEbooks();
+      document.getElementById('vaultEbookForm').reset();
+      document.getElementById('vebPages').value = '40';
+      showToast('Published new ebook to hub');
+    });
+
+    function renderVaultEbooks() {
+      const container = document.getElementById('vaultEbooksList');
+      const countEl = document.getElementById('vaultEbooksCount');
+      if (countEl) countEl.textContent = ebooksList.length;
+      if (!ebooksList.length) {
+        container.innerHTML = `<div class="p-3.5 rounded-xl bg-obsidian-950/75 border border-white/10 text-xs font-mono text-slate-400">No ebooks in library.</div>`;
+        return;
+      }
+      container.innerHTML = ebooksList
+        .map(
+          (eb, i) => `
+          <div class="p-3.5 rounded-xl bg-obsidian-950/85 border border-white/10 flex items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="font-bold text-white">${eb.title}</div>
+              <div class="font-mono text-[11px] text-slate-400">${eb.category} · ${eb.author} · ${eb.pages}p</div>
+            </div>
+            <button type="button" onclick="deleteVaultEbook(${i})" class="btn-glass px-3 py-1.5 rounded-lg text-[11px] font-mono text-rose-400 border-rose-500/30">
+              Remove
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function deleteVaultEbook(i) {
+      ebooksList.splice(i, 1);
+      saveEbooks();
+      renderEbooks();
+      showToast('Removed ebook');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    renderMemberHeader();
+    renderPublicPortal();
+    renderStrategies();
+    renderEbooks();
+    syncFromRemoteConfigIfConfigured();
+  </script>
+</body>
+</html>
